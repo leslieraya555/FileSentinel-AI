@@ -13,6 +13,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-53694B?style=flat-square&logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-53694B?style=flat-square&logo=react&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-53694B?style=flat-square&logo=scikitlearn&logoColor=white)
+[![FileSentinel-AI Tests](https://github.com/leslieraya555/FileSentinel-AI/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/leslieraya555/FileSentinel-AI/actions/workflows/main.yml)
 
 [Portfolio](https://leslieraya555.github.io/leslie-raya-portfolio/) · [LinkedIn](https://www.linkedin.com/in/leslie-raya/) · [CI workflows](https://github.com/leslieraya555/FileSentinel-AI/actions)
 
