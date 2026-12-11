@@ -1,8 +1,46 @@
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:131D1B,100:53694B&height=200&section=header&text=FileSentinel%20AI&fontSize=46&fontColor=FFFFFF&fontAlignY=38" alt="FileSentinel AI" width="100%" />
+
 # FileSentinel AI
+
+**Linux file-system monitoring | Behavioral detection | Machine learning**
+
+![C](https://img.shields.io/badge/C-53694B?style=flat-square&logo=c&logoColor=white)
+![Python](https://img.shields.io/badge/Python-53694B?style=flat-square&logo=python&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-53694B?style=flat-square&logo=linux&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-53694B?style=flat-square&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-53694B?style=flat-square&logo=react&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-53694B?style=flat-square&logo=scikitlearn&logoColor=white)
+
+[Portfolio](https://leslieraya555.github.io/leslie-raya-portfolio/) · [LinkedIn](https://www.linkedin.com/in/leslie-raya/) · [CI workflows](https://github.com/leslieraya555/FileSentinel-AI/actions)
+
+</div>
+
+## Overview
 
 FileSentinel AI is a file-system monitoring and anomaly-detection project. It combines a Linux monitoring agent, a FastAPI backend, and a React dashboard to display file events and flag suspicious patterns.
 
 The project uses behavioral rules to detect bulk file operations and an Isolation Forest model to assess unusual activity.
+
+## Why This Project Matters
+
+Unexpected bursts of file modifications, deletions or renames may warrant investigation. FileSentinel AI explores how operating-system telemetry, behavioral rules and unsupervised machine learning can support that investigation in a controlled environment.
+
+The project is a security-monitoring prototype, not a production antivirus or endpoint protection system.
+
+## Project Highlights
+
+| Engineering area | Recorded evidence |
+| --- | --- |
+| Linux systems | All five supported activity types captured in a Linux VM |
+| Software quality | 12 automated tests passed in the October 1, 2026 local run |
+| Integration | Six saved Linux event records displayed in the dashboard with API HEALTHY status |
+| Continuous integration | Successful GitHub Actions run observed for commit `57ba7e3` on October 13, 2026 |
+| Machine learning | 98.85% F1 score on a synthetic validation dataset, not real-world detection accuracy |
+
+[See the complete verification results](#verification-results) · [Review model evaluation](#model-training-and-evaluation) · [Run locally](#local-setup)
 
 ## Features
 
@@ -20,6 +58,7 @@ The project uses behavioral rules to detect bulk file operations and an Isolatio
 - [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
+- [Architecture](#architecture)
 - [How It Works](#how-it-works)
 - [Requirements](#requirements)
 - [Local Setup](#local-setup)
@@ -34,6 +73,7 @@ The project uses behavioral rules to detect bulk file operations and an Isolatio
 - [API Endpoints](#api-endpoints)
 - [Troubleshooting](#troubleshooting)
 - [Limitations](#limitations)
+- [Future Improvements](#future-improvements)
 - [Author](#author)
 
 ## Screenshots
@@ -114,6 +154,25 @@ The dashboard read a saved verification CSV. This screenshot documents a complet
 | `docs/images-filesentinel/` | Project screenshots |
 | `docs/verification/` | Saved verification evidence |
 | `README.md` | Main project documentation |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Linux watched directory] --> B[C monitoring agent / inotify]
+    B --> C[Event CSV]
+    S[Synthetic event simulator] --> C
+    C --> D[FastAPI backend]
+    D --> E[Behavioral rules]
+    D --> F[Isolation Forest assessment]
+    M[Saved trained model] --> F
+    E --> G[API responses]
+    F --> G
+    D --> G
+    G --> H[React dashboard]
+```
+
+The diagram shows the logical flow of event data and detection results. The simulator is an alternative source of event records; it does not modify real files. When the agent and backend run in separate environments, the event CSV must be shared or transferred explicitly.
 
 ## How It Works
 
@@ -602,9 +661,29 @@ If Git still reports a clean working tree, the saved content may already match t
 - Displayed risk scores are not validated probabilities of infection.
 - The project does not automatically block processes or recover deleted files.
 
+## Future Improvements
+
+The following are proposed enhancements, not implemented features:
+
+- Evaluate the model against representative benign and suspicious file-system activity.
+- Calibrate detection thresholds and measure false positives on realistic workloads.
+- Explore recursive directory monitoring and continuous event synchronization.
+- Add additional integration tests and document resource usage under sustained activity.
+- Investigate authentication and secure deployment before exposing services beyond a trusted local environment.
+
 ## Author
 
 **Leslie Raya**
 
 - [GitHub profile](https://github.com/leslieraya555)
 - [Project repository](https://github.com/leslieraya555/FileSentinel-AI)
+- [Professional portfolio](https://leslieraya555.github.io/leslie-raya-portfolio/)
+- [LinkedIn](https://www.linkedin.com/in/leslie-raya/)
+
+---
+
+<div align="center">
+
+*Security-minded engineering. Continuous learning. Evidence-driven development.*
+
+</div>
